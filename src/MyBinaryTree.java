@@ -4,24 +4,26 @@ public class MyBinaryTree {
         root = insertRecursively(root, key);
     }
     private MyBinaryNode insertRecursively(MyBinaryNode current, int key) {
-        if (current == null) {
+        if (current == null)
             return new MyBinaryNode(key);
-        }
-        if (key < current.key) {
+        if (key < current.key)
             current.left = insertRecursively(current.left, key);
-        } else if (key > current.key) {
+        else if (key > current.key)
             current.right = insertRecursively(current.right, key);
-        }
         return current;
     }
-    public int size() {
-        return countNodes(root);
+    public boolean search(int key) {
+        return searchRecursively(root, key);
     }
-    private int countNodes(MyBinaryNode node) {
-        if (node == null)
-            return 0;
-
-        return 1 + countNodes(node.left) + countNodes(node.right);
+    private boolean searchRecursively(MyBinaryNode current, int key) {
+        if (current == null)
+            return false;
+        if (current.key == key)
+            return true;
+        if (key < current.key)
+            return searchRecursively(current.left, key);
+        else
+            return searchRecursively(current.right, key);
     }
     public void printInOrder() {
         inorder(root);
