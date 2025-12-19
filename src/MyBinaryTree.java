@@ -14,7 +14,16 @@ public class MyBinaryTree {
         }
         return current;
     }
-    public void printTree() {
+    public int size() {
+        return countNodes(root);
+    }
+    private int countNodes(MyBinaryNode node) {
+        if (node == null)
+            return 0;
+
+        return 1 + countNodes(node.left) + countNodes(node.right);
+    }
+    public void printInOrder() {
         inorder(root);
         System.out.println();
     }
